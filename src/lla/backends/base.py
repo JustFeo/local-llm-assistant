@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Iterable, List, Optional
+from typing import Any, Iterable, List
 
 
 class InferenceBackend(ABC):
@@ -52,4 +52,4 @@ def get_backend_class(name: str):
             return TransformersBackend
         except Exception as exc:
             raise RuntimeError("vLLM backend not implemented in this lightweight repo") from exc
-    raise ValueError(f"Unknown backend: {name}") 
+    raise ValueError(f"Unknown backend: {name}")

@@ -43,4 +43,4 @@ class MockBackend(InferenceBackend):
             # L2 norm
             norm = math.sqrt(sum(v * v for v in buf)) or 1.0
             vectors.append([v / norm for v in buf])
-        return vectors 
+        return vectors

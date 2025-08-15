@@ -51,4 +51,4 @@ class GGMLBackend(InferenceBackend):
             # fallback
             from .mock_backend import MockBackend
 
-            return MockBackend().embed(texts) 
+            return MockBackend().embed(texts)

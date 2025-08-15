@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Iterable, List, Optional
+from typing import List, Optional
 
 from .memory import MemoryManager
 
@@ -48,4 +48,4 @@ def ingest(paths: List[Path], embed_fn, mem: MemoryManager, tag: Optional[str] =
         )
         count += 1
     mem.vs.persist()
-    return count 
+    return count

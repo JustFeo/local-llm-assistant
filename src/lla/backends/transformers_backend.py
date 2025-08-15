@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Iterable, List, Optional
+from typing import Iterable, List
 
 from .base import InferenceBackend
 
@@ -64,4 +64,4 @@ class TransformersBackend(InferenceBackend):
             # simple bag-of-words fallback (same as mock)
             from .mock_backend import MockBackend
 
-            return MockBackend().embed(texts) 
+            return MockBackend().embed(texts)

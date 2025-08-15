@@ -114,4 +114,4 @@ class FaissVectorStore(VectorStore):
         assert self._faiss is not None
         self._faiss.write_index(self.index, self.path)
         with open(self.path + ".ids.json", "w", encoding="utf-8") as f:
-            json.dump(self._ids, f) 
+            json.dump(self._ids, f)

@@ -16,4 +16,4 @@ def test_memory_insert_and_search():
         mem_id = mem.add_memory(text=text, summary=text[:20], tags=["test"], embedding=emb)
         qemb = backend.embed(["PDE"])[0]
         hits = mem.search(qemb, top_k=3)
-        assert any(m.id == mem_id for m, _ in hits) 
+        assert any(m.id == mem_id for m, _ in hits)

@@ -4,8 +4,8 @@ from typing import List, Tuple
 
 from rich.console import Console
 
-from .backends.base import InferenceBackend, get_backend_class
-from .config import AppConfig, load_config
+from .backends.base import InferenceBackend
+from .config import AppConfig
 from .memory import MemoryManager
 from .utils import compose_prompt, stream_print
 
@@ -15,7 +15,9 @@ def start_repl(cfg: AppConfig, backend: InferenceBackend) -> None:
     mem = MemoryManager(dim=128)
     recent: List[str] = []
 
-    console.print(f"Profile: default | model: {cfg.model.backend} | mem: {len(mem.list_memories(5))}")
+    console.print(
+        f"Profile: default | model: {cfg.model.backend} | mem: {len(mem.list_memories(5))}"
+    )
     console.print("Type /help for commands. Ctrl+C to exit.")
 
     while True:
@@ -31,7 +33,9 @@ def start_repl(cfg: AppConfig, backend: InferenceBackend) -> None:
             console.print("bye!")
             break
         if cmd == "/help":
-            console.print("/remember <text> — save to memory; /mem <query> — search; /clear — reset recent")
+            console.print(
+                "/remember <text> — save to memory; /mem <query> — search; /clear — reset recent"
+            )
             continue
         if cmd.startswith("/remember "):
             text = cmd[len("/remember ") :].strip()
@@ -63,4 +67,4 @@ def start_repl(cfg: AppConfig, backend: InferenceBackend) -> None:
         out_iter = backend.generate(prompt, max_tokens=256, stream=True)
         stream_print(out_iter)
         recent.append(f"user: {cmd}")
-        recent.append("assistant: (see above)") 
+        recent.append("assistant: (see above)")

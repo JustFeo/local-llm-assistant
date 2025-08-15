@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 import time
-from typing import Dict, List, Sequence
+from typing import List, Sequence
 
 from .backends.base import InferenceBackend, get_backend_class
 
@@ -39,4 +39,4 @@ def stream_print(iterable, delay: float = 0.0) -> None:
         sys.stdout.flush()
         if delay:
             time.sleep(delay)
-    print() 
+    print()

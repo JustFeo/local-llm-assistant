@@ -33,4 +33,4 @@ class ChromaVectorStore(VectorStore):  # pragma: no cover - optional
 
     def persist(self) -> None:
         # chroma persists automatically when persist_directory is set
-        return None 
+        return None

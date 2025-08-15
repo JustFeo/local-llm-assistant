@@ -16,4 +16,4 @@ class VectorStore(ABC):
 
     @abstractmethod
     def persist(self) -> None:
-        raise NotImplementedError 
+        raise NotImplementedError

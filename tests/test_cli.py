@@ -7,4 +7,4 @@ def test_help():
     runner = CliRunner()
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
-    assert "local llm assistant" in result.stdout 
+    assert "local llm assistant" in result.stdout

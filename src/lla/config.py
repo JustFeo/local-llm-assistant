@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional  # noqa: F401
 
 import yaml
 
@@ -68,4 +68,4 @@ def save_config(cfg: AppConfig) -> None:
         "model": {"backend": cfg.model.backend, "model_path": cfg.model.model_path},
         "memory": {"store": cfg.memory.store, "vector_db": cfg.memory.vector_db},
     }
-    path.write_text(yaml.safe_dump(data, sort_keys=False)) 
+    path.write_text(yaml.safe_dump(data, sort_keys=False))

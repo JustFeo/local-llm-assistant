@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
+import numpy as np  # noqa: F401
 
 from .config import get_lla_home
 from .vectorstore.faiss_store import FaissVectorStore
@@ -71,7 +71,10 @@ class MemoryManager:
         now = time.time()
         with self._connect() as con:
             con.execute(
-                "INSERT INTO memories (id, text, summary, tags, source, created_at, last_used_at, metadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    "INSERT INTO memories (id, text, summary, tags, source, created_at, last_used_at, metadata)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                ),
                 (
                     mem_id,
                     text,
@@ -91,7 +94,13 @@ class MemoryManager:
 
     def get(self, mem_id: str) -> Optional[MemoryItem]:
         with self._connect() as con:
-            cur = con.execute("SELECT id, text, summary, tags, source, created_at, last_used_at, metadata FROM memories WHERE id = ?", (mem_id,))
+            cur = con.execute(
+                (
+                    "SELECT id, text, summary, tags, source, created_at, last_used_at, metadata"
+                    " FROM memories WHERE id = ?"
+                ),
+                (mem_id,),
+            )
             row = cur.fetchone()
         if not row:
             return None
@@ -109,7 +118,10 @@ class MemoryManager:
     def list_memories(self, limit: int = 50) -> List[MemoryItem]:
         with self._connect() as con:
             cur = con.execute(
-                "SELECT id, text, summary, tags, source, created_at, last_used_at, metadata FROM memories ORDER BY created_at DESC LIMIT ?",
+                (
+                    "SELECT id, text, summary, tags, source, created_at, last_used_at, metadata "
+                    "FROM memories ORDER BY created_at DESC LIMIT ?"
+                ),
                 (limit,),
             )
             rows = cur.fetchall()
@@ -139,11 +151,13 @@ class MemoryManager:
         self.vs = FaissVectorStore(self.index_path, dim=self.dim)
         self.vs.persist()
 
-    def search(self, query_embedding: List[float], top_k: int = 5) -> List[Tuple[MemoryItem, float]]:
+    def search(
+        self, query_embedding: List[float], top_k: int = 5
+    ) -> List[Tuple[MemoryItem, float]]:
         hits = self.vs.search(query_embedding, top_k=top_k)
         results: List[Tuple[MemoryItem, float]] = []
         for mem_id, score in hits:
             item = self.get(mem_id)
             if item:
                 results.append((item, score))
-        return results 
+        return results

@@ -12,4 +12,4 @@ def test_compose_prompt_basic():
     assert "[system]\nbe nice" in p
     assert "[persona]\nmath-tutor" in p
     assert "[memories]\n- likes PDEs" in p
-    assert "[user]\nwhat is fft?" in p 
+    assert "[user]\nwhat is fft?" in p
