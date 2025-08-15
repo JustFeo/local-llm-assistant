@@ -1,0 +1,21 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.eggs/
+*.egg-info/
+.dist/
+dist/
+build/
+
+# local data
+.env
+memories.json
+.llm-cache/
+
+# mac
+.DS_Store
+
+# editor
+.vscode/
+.idea/ 

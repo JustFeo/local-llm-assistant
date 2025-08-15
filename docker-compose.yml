@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    image: local-llm-assistant:latest
+    environment:
+      - LLA_HOME=/data
+    volumes:
+      - ./data:/data
+    command: ["llm-local", "--help"] 
